@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reusable Pricing Cards</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f7fb;
+      padding: 40px 20px;
+    }
+
+    .pricing-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .pricing-card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      padding: 24px;
+      text-align: left;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+    }
+
+    .title {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 12px;
+      color: #222;
+    }
+
+    .price {
+      font-size: 22px;
+      color: #16a34a;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+
+    .features {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 20px;
+    }
+
+    .features li {
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+      color: #444;
+    }
+
+    .features li:last-child {
+      border-bottom: none;
+    }
+
+    .btn {
+      width: 100%;
+      background: #2563eb;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      margin-top: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn:hover {
+      background: #1d4ed8;
+      transform: scale(1.02);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="pricing-container" id="pricingContainer"></div>
+
+  <script>
+    // Reusable component function
+    function createPricingCard(title, price, features, buttonText) {
+      const card = document.createElement("div");
+      card.className = "pricing-card";
+
+      const featureItems = features
+        .map(feature => `<li>${feature}</li>`)
+        .join("");
+
+      card.innerHTML = `
+        <h2 class="title">${title}</h2>
+        <p class="price">${price}</p>
+        <ul class="features">
+          ${featureItems}
+        </ul>
+        <button class="btn">${buttonText}</button>
+      `;
+
+      const button = card.querySelector(".btn");
+      button.addEventListener("click", () => {
+        alert(`You selected the ${title}`);
+      });
+
+      return card;
+    }
+
+    // Data for reusable cards
+    const plans = [
+      {
+        title: "Basic Plan",
+        price: "$9.99 / month",
+        features: ["1 GB Storage", "Basic Support", "All Core Features"],
+        buttonText: "Start Trial"
+      },
+      {
+        title: "Pro Plan",
+        price: "$19.99 / month",
+        features: ["10 GB Storage", "Priority Support", "Advanced Features"],
+        buttonText: "Get Started"
+      },
+      {
+        title: "Premium Plan",
+        price: "$29.99 / month",
+        features: ["Unlimited Storage", "24/7 Support", "All Premium Features"],
+        buttonText: "Join Now"
+      }
+    ];
+
+    const container = document.getElementById("pricingContainer");
+
+    plans.forEach(plan => {
+      const card = createPricingCard(
+        plan.title,
+        plan.price,
+        plan.features,
+        plan.buttonText
+      );
+      container.appendChild(card);
+    });
+  </script>
+
+</body>
+</html>
